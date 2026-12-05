@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,3 +28,12 @@ jobs:
         with:
           name: muse-multi-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-debug
+          name: Muse Multi debug APK
+          body: Debug APK built from main.
+          prerelease: true
+          files: app/build/outputs/apk/debug/app-debug.apk
